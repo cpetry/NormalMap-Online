@@ -50,7 +50,7 @@ THREE.NormalMapFromPicturesShader = {
 			float g = (A.g <= 0.5) ? (B.g * A.g * 2.0) : (1.0 - 2.0*(1.0-A.g) * (1.0 - B.g));
 			float b = dz;
 			vec4 overlay = vec4(r, g, b, 1);
-			vec4 normal = vec4(normalize(vec3((r-0.5) * invertR * invertH * 255.0, (g-0.5) * invertG * invertH * 255.0, b)), 1);
+			vec4 normal = vec4(normalize(vec3((0.5 - r) * invertR * invertH * 255.0, (g-0.5) * invertG * invertH * 255.0, b)), 1);
 			gl_FragColor = (heightOffset == 0) ? vec4(1.0 - (normal.xy * 0.5 + 0.5), normal.zw) : vec4(1.0 - (normal.xyz * 0.5 + 0.5), normal.w);
 		}`
 }

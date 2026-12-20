@@ -18,7 +18,7 @@ THREE.NormalMapShader = {
         void main() 
 		{
 			gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 );
-			step = vec2(-1.0 / dimensions.x, -1.0 / dimensions.y); // - to switch from glsl orientation to my orientation :D
+			step = vec2(1.0 / dimensions.x, -1.0 / dimensions.y); // - to switch from glsl orientation to my orientation :D
 			vUv = uv;
 		}`,
 
